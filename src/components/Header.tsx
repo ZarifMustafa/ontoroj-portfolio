@@ -15,7 +15,7 @@ export default function Header() {
           <Image
             src="/ontoroj-logo.svg"
             alt="Ontoroj"
-            width={51}
+            width={106}
             height={44}
             priority
             unoptimized
@@ -24,7 +24,7 @@ export default function Header() {
           <Image
             src="/ontoroj-logo-dark.svg"
             alt="Ontoroj"
-            width={51}
+            width={106}
             height={44}
             priority
             unoptimized

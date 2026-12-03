@@ -1,3 +1,5 @@
+import SocialLinks from "@/components/SocialLinks";
+
 export default function Contact() {
   return (
     <section id="contact" className="px-6 py-20 sm:px-10 sm:py-28">
@@ -20,6 +22,10 @@ export default function Contact() {
           >
             hello@ontoroj.com
           </a>
+          <p className="mt-8 text-sm text-zinc-600 dark:text-zinc-400">
+            Or follow along
+          </p>
+          <SocialLinks className="mt-3 justify-center" />
         </div>
       </div>
     </section>

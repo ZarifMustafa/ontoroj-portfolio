@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { socials } from "@/data/socials";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,13 +17,22 @@ export const metadata: Metadata = {
   title: "Ontoroj — Product & SaaS Studio",
   description:
     "Ontoroj is a small, senior product team designing and building SaaS and software products end to end.",
-  metadataBase: new URL("https://ontoroj.vercel.app"),
+  metadataBase: new URL("https://ontoroj-portfolio.vercel.app"),
   openGraph: {
     title: "Ontoroj — Product & SaaS Studio",
     description:
       "Ontoroj is a small, senior product team designing and building SaaS and software products end to end.",
     type: "website",
   },
+};
+
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Ontoroj",
+  url: "https://ontoroj-portfolio.vercel.app",
+  email: "hello@ontoroj.com",
+  sameAs: socials.map((s) => s.href),
 };
 
 const themeInitScript = `
@@ -43,7 +53,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

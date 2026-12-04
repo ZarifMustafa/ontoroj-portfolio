@@ -3,11 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import type { Discipline, TeamMember } from "@/data/team";
+import { disciplineText, disciplineTint } from "@/lib/discipline";
 
 type Filter = Discipline | "All";
-
-const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 export default function TeamGrid({
   members,
@@ -34,10 +32,10 @@ export default function TeamGrid({
               type="button"
               aria-pressed={active}
               onClick={() => setFilter(f)}
-              className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${focusRing} ${
+              className={`shrink-0 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                 active
-                  ? "border-amber-400 bg-amber-400 text-black"
-                  : "border-black/10 text-zinc-600 hover:border-black/30 dark:border-white/10 dark:text-zinc-300 dark:hover:border-white/30"
+                  ? "border-signal bg-signal text-white dark:text-paper"
+                  : "border-line text-muted hover:border-ink/40 hover:text-ink"
               }`}
             >
               {f}
@@ -54,7 +52,7 @@ export default function TeamGrid({
           return (
             <li
               key={m.name}
-              className={`${span} ${i === members.length - 1 && members.length % 2 === 1 ? "sm:col-span-2" : ""} transition-opacity duration-300 ${dimmed ? "opacity-30" : "opacity-100"}`}
+              className={`${span} ${i === members.length - 1 && members.length % 2 === 1 ? "sm:col-span-2" : ""} transition-opacity duration-300 ${dimmed ? "opacity-35 grayscale" : "opacity-100"}`}
             >
               <MemberCard member={m} />
             </li>
@@ -67,7 +65,7 @@ export default function TeamGrid({
 
 function MemberCard({ member: m }: { member: TeamMember }) {
   return (
-    <article className="group flex h-full flex-col rounded-2xl border border-black/10 bg-black/[0.02] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-amber-400/40 hover:bg-black/[0.04] dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-amber-400/30 dark:hover:bg-white/[0.06]">
+    <article className="group flex h-full flex-col rounded-xl border border-line bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-signal/50 hover:shadow-[0_18px_40px_-24px_rgb(2_28_80/0.35)]">
       <div className="flex items-start gap-4">
         {m.photo ? (
           <Image
@@ -75,30 +73,30 @@ function MemberCard({ member: m }: { member: TeamMember }) {
             alt={`Portrait of ${m.name}`}
             width={56}
             height={56}
-            className="h-14 w-14 rounded-2xl object-cover grayscale transition duration-300 group-hover:grayscale-0"
+            className="h-14 w-14 rounded-full object-cover grayscale transition duration-300 group-hover:grayscale-0"
           />
         ) : (
           <div
             aria-hidden
-            className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-base font-semibold text-black"
+            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-display text-lg font-semibold ${disciplineTint[m.discipline]}`}
           >
             {m.initials}
           </div>
         )}
         <div className="min-w-0">
-          <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
+          <h3 className="font-display text-lg leading-snug font-semibold text-ink">
             {m.name}
           </h3>
-          <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-0.5 text-sm text-muted">
             {m.role}
           </p>
         </div>
-        <span className="ml-auto shrink-0 rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-amber-600 uppercase dark:text-amber-400">
+        <span className={`ml-auto shrink-0 rounded-full border border-line px-2.5 py-0.5 text-xs font-medium ${disciplineText[m.discipline]}`}>
           {m.discipline}
         </span>
       </div>
 
-      <p className="mt-5 text-sm leading-6 text-zinc-700 dark:text-zinc-300">
+      <p className="mt-5 leading-7 text-ink/85">
         {m.focus}
       </p>
 
@@ -107,7 +105,7 @@ function MemberCard({ member: m }: { member: TeamMember }) {
           {m.skills.map((s) => (
             <li
               key={s}
-              className="rounded-full border border-black/10 px-2.5 py-1 text-xs text-zinc-600 dark:border-white/10 dark:text-zinc-400"
+              className="rounded-full border border-line px-2.5 py-1 text-xs text-muted"
             >
               {s}
             </li>
@@ -117,9 +115,8 @@ function MemberCard({ member: m }: { member: TeamMember }) {
 
       <div className="mt-auto flex items-end justify-between gap-4 pt-6">
         {m.previously.length > 0 ? (
-          <p className="font-mono text-xs leading-5 text-zinc-500">
-            <span className="text-zinc-400 dark:text-zinc-600">prev · </span>
-            {m.previously.join(" · ")}
+          <p className="text-sm leading-5 text-muted">
+            Previously at {m.previously.join(" and ")}
           </p>
         ) : (
           <span />
@@ -155,7 +152,7 @@ function SocialLinks({ member: m }: { member: TeamMember }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={l.label}
-          className={`flex h-8 w-8 items-center justify-center rounded-full border border-black/10 text-zinc-500 transition-colors hover:border-amber-400/40 hover:text-amber-500 dark:border-white/10 dark:text-zinc-400 dark:hover:text-amber-400 ${focusRing}`}
+          className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-signal hover:text-signal"
         >
           <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor">
             <path d={l.path} />

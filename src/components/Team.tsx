@@ -11,29 +11,24 @@ const stats = [
 
 export default function Team() {
   return (
-    <section id="team" className="px-6 py-20 sm:px-10 sm:py-28">
+    <section id="team" className="px-6 py-24 sm:px-10 sm:py-32">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 grid gap-10 lg:grid-cols-2 lg:items-end">
-          <div className="max-w-xl">
-            <h2 className="text-sm font-semibold tracking-[0.2em] text-amber-500 uppercase dark:text-amber-400">
-              The team
+        <div className="mb-14 grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-20">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-ink [font-stretch:92%] sm:text-5xl">
+              Engineers from Samsung R&amp;D, DSI and Enosis, now building for
+              you.
             </h2>
-            <p className="mt-4 text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
-              Engineers from Samsung R&amp;D, DSI and Enosis — now building
-              for you.
-            </p>
-            <p className="mt-4 text-base leading-7 text-zinc-600 dark:text-zinc-400">
+            <p className="mt-6 text-lg leading-8 text-muted">
               No hand-offs between agencies. The people you talk to are the
               people who design, build, test and ship your product.
             </p>
           </div>
-          <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-black/10 bg-black/10 dark:border-white/10 dark:bg-white/10">
+          <dl className="grid grid-cols-3 gap-6">
             {stats.map((s) => (
-              <div key={s.label} className="bg-white p-5 sm:p-6 dark:bg-[#0a0a0d]">
-                <dt className="text-xs leading-5 text-zinc-500 dark:text-zinc-400">
-                  {s.label}
-                </dt>
-                <dd className="mt-1 text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+              <div key={s.label} className="flex flex-col-reverse border-t-2 border-ink pt-4">
+                <dt className="mt-1 text-sm text-muted">{s.label}</dt>
+                <dd className="font-display text-5xl font-bold tracking-[-0.04em] text-ink">
                   {s.value}
                 </dd>
               </div>
@@ -42,24 +37,6 @@ export default function Team() {
         </div>
 
         <TeamGrid members={team} disciplines={disciplines} />
-
-        <div className="mt-12 flex flex-col items-start justify-between gap-6 rounded-2xl border border-amber-400/30 bg-amber-400/[0.06] p-8 sm:flex-row sm:items-center dark:bg-amber-400/[0.04]">
-          <div>
-            <p className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
-              Want this team on your product?
-            </p>
-            <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-              Tell us what you&apos;re building — we&apos;ll reply within two
-              business days.
-            </p>
-          </div>
-          <a
-            href="#contact"
-            className="shrink-0 rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-black transition-transform hover:scale-[1.03]"
-          >
-            Work with us
-          </a>
-        </div>
       </div>
     </section>
   );

@@ -31,7 +31,7 @@ export default function Header() {
             className="hidden h-11 w-auto dark:block"
           />
         </a>
-        <nav className="hidden items-center gap-8 text-sm text-zinc-600 sm:flex dark:text-zinc-400">
+        <nav aria-label="Primary" className="hidden items-center gap-8 text-sm text-zinc-600 sm:flex dark:text-zinc-400">
           {links.map((l) => (
             <a
               key={l.href}

@@ -61,6 +61,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  ...(site.googleVerification && {
+    verification: { google: site.googleVerification },
+  }),
   formatDetection: {
     email: false,
     address: false,

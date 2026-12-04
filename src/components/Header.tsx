@@ -8,7 +8,7 @@ export const navLinks = [
   { href: "#contact", label: "Contact" },
 ];
 
-export function Logo() {
+export function Logo({ priority = false }: { priority?: boolean }) {
   return (
     <>
       <Image
@@ -16,7 +16,7 @@ export function Logo() {
         alt="Ontoroj"
         width={106}
         height={44}
-        priority
+        priority={priority}
         unoptimized
         className="h-10 w-auto dark:hidden"
       />
@@ -25,7 +25,7 @@ export function Logo() {
         alt="Ontoroj"
         width={106}
         height={44}
-        priority
+        priority={priority}
         unoptimized
         className="hidden h-10 w-auto dark:block"
       />
@@ -38,7 +38,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
       <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 sm:px-10">
         <a href="#top" aria-label="Ontoroj, back to top" className="flex items-center">
-          <Logo />
+          <Logo priority />
         </a>
         <nav aria-label="Primary" className="hidden items-center gap-8 text-sm font-medium text-muted sm:flex">
           {navLinks.map((l) => (

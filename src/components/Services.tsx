@@ -23,31 +23,29 @@ export const services = [
 
 export default function Services() {
   return (
-    <section id="work" className="px-6 py-20 sm:px-10 sm:py-28">
+    <section id="work" className="bg-band px-6 py-24 text-band-ink sm:px-10 sm:py-32">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-12 max-w-2xl">
-          <h2 className="text-sm font-semibold tracking-[0.2em] text-amber-500 uppercase dark:text-amber-400">
-            What we do
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+          <h2 className="font-display text-4xl leading-[1.05] font-bold tracking-[-0.03em] [font-stretch:92%] sm:text-5xl">
+            What we build
           </h2>
-          <p className="mt-4 text-3xl font-semibold tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
-            We take products from zero to production.
+          <p className="max-w-xl text-lg leading-8 text-band-muted lg:pt-3">
+            Four kinds of work, all done by the same five people, so nothing
+            gets lost between design, code and release.
           </p>
         </div>
-        <div className="grid gap-px overflow-hidden rounded-2xl border border-black/10 bg-black/10 sm:grid-cols-2 dark:border-white/10 dark:bg-white/10">
+        <dl className="mt-16 grid gap-x-20 gap-y-14 sm:grid-cols-2">
           {services.map((s) => (
-            <div
-              key={s.title}
-              className="bg-white p-8 transition-colors hover:bg-zinc-50 dark:bg-[#0a0a0d] dark:hover:bg-[#101013]"
-            >
-              <h3 className="text-lg font-semibold text-zinc-900 dark:text-zinc-50">
+            <div key={s.title} className="border-t border-band-line pt-7">
+              <dt className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-[1.75rem]">
                 {s.title}
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+              </dt>
+              <dd className="mt-4 max-w-md leading-7 text-band-muted">
                 {s.description}
-              </p>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

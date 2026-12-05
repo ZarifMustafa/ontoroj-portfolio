@@ -1,55 +1,65 @@
 import Image from "next/image";
 import ThemeToggle from "@/components/ThemeToggle";
+import MobileNav from "@/components/MobileNav";
 
-const links = [
-  { href: "#work", label: "What we do" },
+export const navLinks = [
+  { href: "#work", label: "Services" },
   { href: "#team", label: "Team" },
   { href: "#contact", label: "Contact" },
 ];
 
+export function Logo({ priority = false }: { priority?: boolean }) {
+  return (
+    <>
+      <Image
+        src="/ontoroj-logo.svg"
+        alt="Ontoroj"
+        width={106}
+        height={44}
+        priority={priority}
+        unoptimized
+        className="h-10 w-auto dark:hidden"
+      />
+      <Image
+        src="/ontoroj-logo-dark.svg"
+        alt="Ontoroj"
+        width={106}
+        height={44}
+        priority={priority}
+        unoptimized
+        className="hidden h-10 w-auto dark:block"
+      />
+    </>
+  );
+}
+
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-black/5 bg-white/80 backdrop-blur-md dark:border-white/5 dark:bg-[#060608]/80">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
-        <a href="#top" aria-label="Ontoroj — back to top" className="flex items-center">
-          <Image
-            src="/ontoroj-logo.svg"
-            alt="Ontoroj"
-            width={106}
-            height={44}
-            priority
-            unoptimized
-            className="h-11 w-auto dark:hidden"
-          />
-          <Image
-            src="/ontoroj-logo-dark.svg"
-            alt="Ontoroj"
-            width={106}
-            height={44}
-            priority
-            unoptimized
-            className="hidden h-11 w-auto dark:block"
-          />
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-paper/85 backdrop-blur-md">
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 sm:px-10">
+        <a href="#top" aria-label="Ontoroj, back to top" className="flex items-center">
+          <Logo priority />
         </a>
-        <nav aria-label="Primary" className="hidden items-center gap-8 text-sm text-zinc-600 sm:flex dark:text-zinc-400">
-          {links.map((l) => (
+        <nav aria-label="Primary" className="hidden items-center gap-8 text-sm font-medium text-muted sm:flex">
+          {navLinks.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className="transition-colors hover:text-zinc-950 dark:hover:text-zinc-100"
+              className="underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors hover:text-ink hover:decoration-signal"
             >
               {l.label}
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <ThemeToggle />
           <a
             href="#contact"
-            className="rounded-full border border-black/10 bg-black/5 px-4 py-2 text-xs font-medium text-zinc-900 transition-colors hover:border-amber-400/40 hover:bg-amber-400/10 dark:border-white/10 dark:bg-white/5 dark:text-zinc-100"
+            className="hidden rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-signal hover:text-white sm:inline-flex"
           >
             Start a project
           </a>
+          <MobileNav links={navLinks} />
         </div>
       </div>
     </header>

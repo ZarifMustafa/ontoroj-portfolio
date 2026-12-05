@@ -15,7 +15,18 @@ function Icon({ name }: { name: Social["name"] }) {
   );
 }
 
-export default function SocialLinks({ className = "" }: { className?: string }) {
+const tones = {
+  default: "border-line text-muted hover:border-signal hover:text-signal",
+  band: "border-band-line text-band-muted hover:border-band-signal hover:text-band-ink",
+};
+
+export default function SocialLinks({
+  className = "",
+  tone = "default",
+}: {
+  className?: string;
+  tone?: keyof typeof tones;
+}) {
   return (
     <ul className={`flex items-center gap-3 ${className}`}>
       {socials.map((s) => (
@@ -25,7 +36,7 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Ontoroj on ${s.name}`}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 text-zinc-600 transition-colors hover:border-amber-400/40 hover:bg-amber-400/10 hover:text-zinc-950 dark:border-white/10 dark:text-zinc-400 dark:hover:text-zinc-100"
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${tones[tone]}`}
           >
             <Icon name={s.name} />
           </a>

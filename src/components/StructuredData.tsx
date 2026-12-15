@@ -28,7 +28,8 @@ const jsonLd = {
         "@type": "ContactPoint",
         contactType: "sales",
         email: site.email,
-        availableLanguage: ["English"],
+        telephone: `+${site.whatsapp.number}`,
+        availableLanguage: ["English", "Bengali"],
       },
       knowsAbout: [...site.keywords],
       hasOfferCatalog: {

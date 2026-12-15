@@ -7,7 +7,13 @@ export const site = {
     "Ontoroj is a five-engineer studio that designs, builds, tests and ships SaaS platforms, AI/ML features and web & mobile software, from prototype to production.",
   /** Override per environment with NEXT_PUBLIC_SITE_URL (no trailing slash). */
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://ontoroj-portfolio.vercel.app").replace(/\/$/, ""),
-  email: "hello@ontoroj.com",
+  email: "ontoroj.bd.official@gmail.com",
+  whatsapp: {
+    /** Shown to visitors. */
+    display: "+880 1930-835175",
+    /** Digits only, country code included, for wa.me links. */
+    number: "8801930835175",
+  },
   /** Search Console HTML-tag token; set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION. */
   googleVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
   locale: "en_US",

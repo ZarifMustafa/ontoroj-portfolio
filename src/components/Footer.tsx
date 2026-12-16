@@ -1,6 +1,8 @@
+import Link from "next/link";
 import SocialLinks from "@/components/SocialLinks";
 import { Logo, navLinks } from "@/components/Header";
 import { site } from "@/lib/site";
+import { services } from "@/data/services";
 
 export default function Footer() {
   return (
@@ -15,9 +17,16 @@ export default function Footer() {
         <div className="flex flex-col gap-6 sm:items-end">
           <nav aria-label="Footer" className="flex gap-6 text-sm font-medium text-ink">
             {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="transition-colors hover:text-signal">
+              <Link key={l.href} href={l.href} className="transition-colors hover:text-signal">
                 {l.label}
-              </a>
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label="Services" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted sm:justify-end">
+            {services.map((s) => (
+              <Link key={s.slug} href={`/services/${s.slug}`} className="transition-colors hover:text-signal">
+                {s.title}
+              </Link>
             ))}
           </nav>
           <a href={`mailto:${site.email}`} className="text-sm text-muted transition-colors hover:text-signal">

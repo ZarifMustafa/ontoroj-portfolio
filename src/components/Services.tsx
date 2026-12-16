@@ -1,25 +1,5 @@
-export const services = [
-  {
-    title: "Product & SaaS builds",
-    description:
-      "End-to-end design and development of SaaS platforms — from idea and architecture to a product customers pay for.",
-  },
-  {
-    title: "AI/ML systems",
-    description:
-      "Applied machine learning, LLM-powered features, and data pipelines built to work reliably in production, not just in notebooks.",
-  },
-  {
-    title: "Web & mobile engineering",
-    description:
-      "Robust, well-tested web and mobile software from engineers trained at Samsung R&D Bangladesh — clean architecture that scales with the product.",
-  },
-  {
-    title: "Quality assurance",
-    description:
-      "Dedicated software QA covering functional, regression, and release testing, so every ship is a confident one.",
-  },
-];
+import Link from "next/link";
+import { services } from "@/data/services";
 
 export default function Services() {
   return (
@@ -30,7 +10,7 @@ export default function Services() {
             What we build
           </h2>
           <p className="max-w-xl text-lg leading-8 text-band-muted lg:pt-3">
-            Four kinds of work, all done by the same five people, so nothing
+            Four kinds of work, all done by the same team, so nothing
             gets lost between design, code and release.
           </p>
         </div>
@@ -38,10 +18,21 @@ export default function Services() {
           {services.map((s) => (
             <div key={s.title} className="border-t border-band-line pt-7">
               <dt className="font-display text-2xl font-semibold tracking-[-0.02em] sm:text-[1.75rem]">
-                {s.title}
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors hover:decoration-band-signal"
+                >
+                  {s.title}
+                </Link>
               </dt>
               <dd className="mt-4 max-w-md leading-7 text-band-muted">
                 {s.description}
+                <Link
+                  href={`/services/${s.slug}`}
+                  className="mt-4 block text-sm font-medium text-band-signal transition-colors hover:text-band-ink"
+                >
+                  Learn more<span className="sr-only"> about {s.title}</span> →
+                </Link>
               </dd>
             </div>
           ))}

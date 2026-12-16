@@ -1,15 +1,22 @@
 import type { Discipline } from "@/data/team";
 
-/** Avatar fill per discipline, shared by the team grid and the release track. */
+/** Badge fill per discipline, shared by the Team section and the release track. */
 export const disciplineTint: Record<Discipline, string> = {
   "AI/ML": "bg-signal text-white dark:text-paper",
   Engineering: "bg-ink text-paper",
   QA: "bg-pass text-white dark:text-paper",
 };
 
-/** Matching text colour for the discipline badge. */
-export const disciplineText: Record<Discipline, string> = {
-  "AI/ML": "text-signal-strong dark:text-signal",
-  Engineering: "text-ink",
-  QA: "text-pass",
+/** Small marker dot in the same colour. */
+export const disciplineDot: Record<Discipline, string> = {
+  "AI/ML": "bg-signal",
+  Engineering: "bg-ink",
+  QA: "bg-pass",
+};
+
+/** Short label for tight spaces like the release track. */
+export const disciplineShort: Record<Discipline, string> = {
+  "AI/ML": "AI/ML",
+  Engineering: "Eng",
+  QA: "QA",
 };

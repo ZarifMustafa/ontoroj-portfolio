@@ -1,71 +1,45 @@
+/**
+ * The team is described by discipline, not by person, so this file stays
+ * true as people join or leave. Nothing here should name or count engineers.
+ */
 export type Discipline = "AI/ML" | "Engineering" | "QA";
 
-export const disciplines: Discipline[] = ["AI/ML", "Engineering", "QA"];
-
-export type TeamMember = {
+export type DisciplineInfo = {
+  id: Discipline;
+  /** Display name in the Team section. */
   name: string;
-  role: string;
-  discipline: Discipline;
-  initials: string;
-  /** One line: what this person owns on a project. */
-  focus: string;
-  /** Companies this person has worked at. */
-  previously: string[];
+  /** The release-track stage this discipline owns (see ReleaseTrack). */
+  stage: string;
+  /** What this discipline owns on a client project. */
+  owns: string;
   /** Concrete tools/tech. Hidden when empty. */
-  skills: string[];
-  /** Path under /public, e.g. "/team/maria.jpg". Falls back to initials. */
-  photo?: string;
-  links?: { github?: string; linkedin?: string };
+  tools: string[];
 };
 
-// TODO(team): confirm focus lines, fill in skills, photos and profile links.
-export const team: TeamMember[] = [
+// TODO(team): confirm the `owns` copy and replace `tools` with what you actually use.
+export const disciplines: DisciplineInfo[] = [
   {
-    name: "Aunindya Prosad Saha",
-    role: "AI/ML Engineer",
-    discipline: "AI/ML",
-    initials: "AS",
-    focus:
-      "Turns models into production features — LLMs, data pipelines and evaluation.",
-    previously: [],
-    skills: [],
+    id: "AI/ML",
+    name: "AI/ML",
+    stage: "Prototype",
+    owns: "Turns models into product features: LLM integrations, data pipelines, and the evaluation that keeps them reliable once real users arrive.",
+    tools: ["Python", "PyTorch", "LLM APIs", "RAG", "Model evaluation"],
   },
   {
-    name: "Maria Sultana",
-    role: "Software Engineer",
-    discipline: "Engineering",
-    initials: "MS",
-    focus:
-      "Owns architecture and backend systems that scale with the product.",
-    previously: ["Samsung R&D Bangladesh"],
-    skills: [],
+    id: "Engineering",
+    name: "Software engineering",
+    stage: "Build",
+    owns: "Designs the architecture and builds the product: APIs, backend systems, web apps and mobile apps that scale with your users.",
+    tools: ["TypeScript", "Next.js", "Node.js", "PostgreSQL", "Flutter"],
   },
   {
-    name: "Ahmad Abdullah",
-    role: "Software Engineer",
-    discipline: "Engineering",
-    initials: "AA",
-    focus: "Builds full-stack features, from the API to a polished UI.",
-    previously: ["Samsung R&D Bangladesh"],
-    skills: [],
-  },
-  {
-    name: "Zarif Zeisan Mustafa",
-    role: "Software Engineer",
-    discipline: "Engineering",
-    initials: "ZM",
-    focus: "Bridges product and platform, shipping features end to end.",
-    previously: ["Samsung R&D Bangladesh", "Enosis Solutions"],
-    skills: [],
-  },
-  {
-    name: "Zakaria Emon",
-    role: "Software QA Engineer",
-    discipline: "QA",
-    initials: "ZE",
-    focus:
-      "Keeps every release boring — test automation, regression and release gates.",
-    previously: ["DSI"],
-    skills: [],
+    id: "QA",
+    name: "Quality assurance",
+    stage: "Test",
+    owns: "Tests every feature before it ships: automated regression suites, release gates and manual checks on real devices.",
+    tools: ["Playwright", "Postman", "CI pipelines", "Regression testing"],
   },
 ];
+
+/** Companies the team's engineers have worked at. Shown as plain text, not logos. */
+export const background = ["Samsung R&D Bangladesh", "DSI", "Enosis Solutions"];

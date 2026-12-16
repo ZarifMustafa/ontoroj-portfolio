@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 export default function MobileNav({ links }: { links: { href: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
@@ -28,13 +29,13 @@ export default function MobileNav({ links }: { links: { href: string; label: str
           <ul className="flex flex-col">
             {links.map((l) => (
               <li key={l.href} className="border-t border-line">
-                <a
+                <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
                   className="block py-4 font-display text-2xl font-semibold text-ink"
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

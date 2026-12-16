@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { services } from "@/components/Services";
+import { services } from "@/data/services";
 import { site } from "@/lib/site";
 
 /** Chip label and the phrase it contributes, keyed by the service title so the two lists stay in step. */

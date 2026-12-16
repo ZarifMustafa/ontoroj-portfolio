@@ -1,9 +1,10 @@
+import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
-import { team } from "@/data/team";
-import { services } from "@/components/Services";
+import { services } from "@/data/services";
 import { socials } from "@/data/socials";
 
-const orgId = `${site.url}/#organization`;
+export const orgId = `${site.url}/#organization`;
+export const serviceId = (slug: string) => `${site.url}/services/${slug}#service`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -19,10 +20,16 @@ const jsonLd = {
         width: 512,
         height: 512,
       },
-      slogan: "Five engineers taking your SaaS from prototype to production.",
+      slogan: "Senior engineers taking your SaaS from prototype to production.",
       image: `${site.url}/opengraph-image`,
       description: site.description,
       email: site.email,
+      ...(site.foundingDate && { foundingDate: site.foundingDate }),
+      areaServed: "Worldwide",
+      location: {
+        "@type": "Place",
+        address: { "@type": "PostalAddress", addressCountry: "BD" },
+      },
       sameAs: socials.map((s) => s.href),
       contactPoint: {
         "@type": "ContactPoint",
@@ -30,6 +37,7 @@ const jsonLd = {
         email: site.email,
         telephone: `+${site.whatsapp.number}`,
         availableLanguage: ["English", "Bengali"],
+        areaServed: "Worldwide",
       },
       knowsAbout: [...site.keywords],
       hasOfferCatalog: {
@@ -39,19 +47,13 @@ const jsonLd = {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
+            "@id": serviceId(s.slug),
             name: s.title,
             description: s.description,
+            url: `${site.url}/services/${s.slug}`,
           },
         })),
       },
-      employee: team.map((m) => ({
-        "@type": "Person",
-        name: m.name,
-        jobTitle: m.role,
-        ...(m.links && {
-          sameAs: [m.links.github, m.links.linkedin].filter(Boolean),
-        }),
-      })),
     },
     {
       "@type": "WebSite",
@@ -66,12 +68,5 @@ const jsonLd = {
 };
 
 export default function StructuredData() {
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-      }}
-    />
-  );
+  return <JsonLd data={jsonLd} />;
 }

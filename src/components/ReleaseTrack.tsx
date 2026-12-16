@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
-import { team, type Discipline } from "@/data/team";
-import { disciplineTint } from "@/lib/discipline";
+import type { Discipline } from "@/data/team";
+import { disciplineShort, disciplineTint } from "@/lib/discipline";
 
 type Stage = {
   name: string;
@@ -68,9 +68,6 @@ export default function ReleaseTrack() {
           />
 
           {stages.map((stage, i) => {
-            const owners = team.filter((m) =>
-              stage.owners.includes(m.discipline),
-            );
             const shipped = stage.status === "shipped";
             const style = { "--rt-delay": delayFor(i) } as CSSProperties;
             return (
@@ -116,16 +113,15 @@ export default function ReleaseTrack() {
                   </span>
                 ) : (
                   <ul
-                    aria-label={`Owned by ${owners.map((o) => o.name).join(", ")}`}
-                    className="hidden -space-x-1.5 sm:flex"
+                    aria-label={`Owned by ${stage.owners.join(", ")}`}
+                    className="hidden gap-1.5 sm:flex"
                   >
-                    {owners.map((o) => (
+                    {stage.owners.map((d) => (
                       <li
-                        key={o.name}
-                        title={o.name}
-                        className={`flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-semibold ring-2 ring-surface ${disciplineTint[o.discipline]}`}
+                        key={d}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${disciplineTint[d]}`}
                       >
-                        {o.initials}
+                        {disciplineShort[d]}
                       </li>
                     ))}
                   </ul>
